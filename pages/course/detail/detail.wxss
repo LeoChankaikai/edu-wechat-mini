@@ -1,0 +1,130 @@
+/* pages/course/detail/detail.wxss */
+
+.detail-page {
+  padding-bottom: 120rpx; /* 为底部操作栏留空间 */
+}
+
+/* ========== 封面图 ========== */
+.detail-cover {
+  width: 100%;
+  height: 420rpx;
+  background: #eee;
+}
+
+/* ========== 课程信息 ========== */
+.detail-info {
+  margin: -40rpx 24rpx 0;
+  position: relative;
+  z-index: 1;
+}
+
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.detail-price {
+  font-size: 44rpx;
+  margin-right: 8rpx;
+}
+
+.detail-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.detail-subtitle {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+/* ========== 统计信息 ========== */
+.detail-stats {
+  display: flex;
+  align-items: center;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--border-color);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: var(--border-color);
+}
+
+/* ========== 课程简介 ========== */
+.detail-desc {
+  margin: 20rpx 24rpx;
+}
+
+.desc-content {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ========== 底部操作栏 ========== */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: var(--card-bg);
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.btn-collect {
+  width: 160rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid var(--border-color);
+  border-radius: 40rpx;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.btn-buy {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}

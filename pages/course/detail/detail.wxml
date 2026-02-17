@@ -1,0 +1,54 @@
+<!-- pages/course/detail/detail.wxml -->
+<!-- 课程详情页 -->
+
+<view class="detail-page" wx:if="{{course}}">
+  <!-- 课程封面 -->
+  <image src="{{course.coverImage}}" mode="aspectFill" class="detail-cover" />
+
+  <!-- 课程基本信息 -->
+  <view class="detail-info card">
+    <view class="detail-price-row">
+      <text class="price detail-price">¥{{course.price}}</text>
+      <text class="price-original" wx:if="{{course.originalPrice}}">¥{{course.originalPrice}}</text>
+      <text class="tag {{course.courseType === 'ONLINE' ? 'tag-online' : 'tag-offline'}}">
+        {{course.courseType === 'ONLINE' ? '线上课' : '线下课'}}
+      </text>
+    </view>
+
+    <text class="detail-title">{{course.title}}</text>
+    <text class="detail-subtitle">{{course.subtitle}}</text>
+
+    <view class="detail-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{course.totalLessons}}</text>
+        <text class="stat-label">课时</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{course.studentCount}}</text>
+        <text class="stat-label">学习人数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程简介 -->
+  <view class="detail-desc card">
+    <view class="section-title">课程简介</view>
+    <text class="desc-content">{{course.description}}</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="btn-collect" bindtap="onCollectTap">
+      <text>收藏</text>
+    </view>
+    <view class="btn-buy" bindtap="onBuyTap">
+      <text>立即购买</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}" style="padding-top: 200rpx;">
+  <text>加载中...</text>
+</view>

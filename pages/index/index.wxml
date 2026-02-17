@@ -1,0 +1,81 @@
+<!-- pages/index/index.wxml -->
+<!-- 首页：轮播图 + 课程分类 + 课程列表 -->
+
+<!-- 轮播图 -->
+<swiper class="banner" indicator-dots autoplay circular interval="3000">
+  <swiper-item>
+    <image src="https://picsum.photos/750/320?random=1" mode="aspectFill" class="banner-img" />
+  </swiper-item>
+  <swiper-item>
+    <image src="https://picsum.photos/750/320?random=2" mode="aspectFill" class="banner-img" />
+  </swiper-item>
+  <swiper-item>
+    <image src="https://picsum.photos/750/320?random=3" mode="aspectFill" class="banner-img" />
+  </swiper-item>
+</swiper>
+
+<!-- 课程分类导航 -->
+<view class="category-section">
+  <view class="category-list">
+    <view
+      class="category-item {{currentCategory === null ? 'active' : ''}}"
+      bindtap="onCategoryTap"
+      data-id="{{null}}"
+    >
+      <text>全部</text>
+    </view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+      bindtap="onCategoryTap"
+      data-id="{{item.id}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 课程列表 -->
+<view class="course-section container">
+  <view class="section-title">
+    <text>{{currentCategory === null ? '推荐课程' : currentCategoryName}}</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 课程列表 -->
+  <view wx:if="{{!loading && courses.length > 0}}">
+    <view
+      class="course-card card"
+      wx:for="{{courses}}"
+      wx:key="id"
+      bindtap="onCourseTap"
+      data-id="{{item.id}}"
+    >
+      <image src="{{item.coverImage}}" mode="aspectFill" class="course-cover" />
+      <view class="course-info">
+        <text class="course-title">{{item.title}}</text>
+        <text class="course-subtitle">{{item.subtitle}}</text>
+        <view class="course-meta">
+          <text class="tag {{item.courseType === 'ONLINE' ? 'tag-online' : 'tag-offline'}}">
+            {{item.courseType === 'ONLINE' ? '线上课' : '线下课'}}
+          </text>
+          <text class="course-students">{{item.studentCount}}人学习</text>
+        </view>
+        <view class="course-price-row">
+          <text class="price">¥{{item.price}}</text>
+          <text class="price-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && courses.length === 0}}">
+    <text>暂无课程</text>
+  </view>
+</view>
